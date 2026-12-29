@@ -1,0 +1,124 @@
+/* Reset básico e tipografia */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #0f172a;
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  width: 100%;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+/* Grid de Bloco (Cards) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  color: #f1f5f9;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #38bdf8;
+  padding-bottom: 8px;
+}
+
+.card ul {
+  list-style: none;
+}
+
+.card li {
+  margin-bottom: 12px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.card li strong {
+  color: #38bdf8;
+}
+
+/* Card de largura total */
+.full-width {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.full-width p {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* Estilo do Botão do GitHub */
+.github-card p {
+  margin-bottom: 16px;
+}
+
+.btn-github {
+  display: inline-block;
+  background-color: #0284c7;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-github:hover {
+  background-color: #0369a1;
+  transform: scale(1.03);
+}
+
+/* Rodapé */
+.footer {
+  text-align: center;
+  border-top: 1px solid #334155;
+  padding-top: 20px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
