@@ -30,8 +30,7 @@ jobs:
               run: |
                 aws s3 sync ./website s3://s3-static-website-cloudfront-1234567890 --delete
 
-            - name: Pegar link cloudfront
-              id: cloudfront
+            - name: Invalidar o cache do CloudFront
               run: |
-                distribution_domain_name=$(terraform -chdir=./terraform output -raw cloudfront_distribution_domain_name)
-                echo "distribution_domain_name=$distribution_domain_name" >> $GITHUB_ENV
+                DISTRIBUTION_ID=$(aws cloudfront list-distributions --query "DistributionList.Items[?Origins.Items[0].DomainName=='s3-static-website-cloudfront-1234567890.s3.amazonaws.com'].Id" --output text)
+                aws cloudfront create-invalidation --distribution-id $DISTRIBUTION_ID --paths "/*"
