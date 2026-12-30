@@ -1,0 +1,37 @@
+name: Deploy Static Website to S3 and CloudFront
+
+on:
+  workflow_run:
+    workflows: 
+      - "Terraform Infra"
+    types:
+      - completed
+
+permissions:
+    contents: read
+    id-token: write
+
+jobs:
+    deploy:
+        name: Sincronizar S3 e o CloudFront e colocar o arquivos estáticos no bucket
+        runs-on: ubuntu-latest
+        steps:
+            - name: Baixar o código do repositório
+              uses: actions/checkout@v4
+            
+            - name: Configurar AWS CLI
+              uses: aws-actions/configure-aws-credentials@v2
+              with:
+                aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+                aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+                aws-region: us-east-1
+
+            - name: Sincronizar arquivos estáticos para o bucket S3
+              run: |
+                aws s3 sync ./website s3://s3-static-website-cloudfront-1234567890 --delete
+
+            - name: Pegar link cloudfront
+              id: cloudfront
+              run: |
+                distribution_domain_name=$(terraform -chdir=./terraform output -raw cloudfront_distribution_domain_name)
+                echo "distribution_domain_name=$distribution_domain_name" >> $GITHUB_ENV
