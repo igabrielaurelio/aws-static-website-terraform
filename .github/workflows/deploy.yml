@@ -32,5 +32,5 @@ jobs:
 
             - name: Invalidar o cache do CloudFront
               run: |
-                DISTRIBUTION_ID=$(aws cloudfront list-distributions --query "DistributionList.Items[?Origins.Items[0].DomainName=='s3-static-website-cloudfront-1234567890.s3.amazonaws.com'].Id" --output text)
-                aws cloudfront create-invalidation --distribution-id $DISTRIBUTION_ID --paths "/*"
+                aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
+
