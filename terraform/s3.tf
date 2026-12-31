@@ -25,3 +25,29 @@ resource "aws_s3_bucket_versioning" "s3_static_website_versioning" {
     status = "Enabled"
   }
 }
+
+  resource "aws_s3_bucket_policy" "s3_static_website_policy" {
+    
+    bucket = aws_s3_bucket.s3_static_website.id
+  
+    policy = jsonencode({
+      Version = "2012-10-17"
+      Statement = [
+        {
+          Effect = "Allow"
+          Principal = {
+            Service = "cloudfront.amazonaws.com"
+          }
+          Action = "s3:GetObject"
+          Resource = "${aws_s3_bucket.s3_static_website.arn}/*"
+          Condition = {
+            StringEquals = {
+              "AWS:SourceArn" = aws_cloudfront_distribution.aws_static_website_distribution.arn
+            }
+          }
+        }
+      ]
+    })
+  }
+
+
