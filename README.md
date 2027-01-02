@@ -64,21 +64,6 @@ aws-static-website-terraform/
 │   └── workflows/
 │       └── deploy.yml
 │
-├── terraform/
-│   ├── versions.tf
-│   ├── provider.tf
-│   ├── variables.tf
-│   ├── locals.tf
-│   ├── s3.tf
-│   ├── cloudfront.tf
-│   ├── iam.tf
-│   └── outputs.tf
-│
-├── website/
-│   ├── index.html
-│   ├── style.css
-│   └── assets/
-│
 ├── docs/
 │   ├── architecture.png
 │   └── screenshots/
@@ -88,6 +73,19 @@ aws-static-website-terraform/
 │       ├── github-actions.png
 │       ├── website.png
 │       └── security-oac.png
+│
+├── terraform/
+│   ├── cloudfront.tf
+│   ├── locals.tf
+│   ├── outputs.tf
+│   ├── provider.tf
+│   ├── s3.tf
+│   ├── variables.tf
+│   └── versions.tf
+│
+├── website/
+│   ├── index.html
+│   ├── style.css
 │
 ├── .gitignore
 └── README.md
