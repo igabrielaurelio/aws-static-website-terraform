@@ -25,12 +25,14 @@ A arquitetura utiliza serviços da AWS para armazenamento, distribuição e disp
 
 ### Componentes da Arquitetura
 
-- **Amazon S3:** armazenamento dos arquivos do site estático.
-- **Amazon CloudFront:** distribuição de conteúdo e entrega do site aos usuários.
-- **Origin Access Control (OAC):** controle de acesso entre CloudFront e S3.
-- **AWS IAM:** gerenciamento de permissões e acesso aos recursos.
-- **Terraform:** provisionamento e gerenciamento da infraestrutura como código.
-- **GitHub Actions:** automação do processo de deploy.
+- **Amazon S3:** armazenamento dos arquivos do site estático e do estado remoto do Terraform.
+- **Amazon CloudFront:** distribuição de conteúdo e entrega do site aos usuários por HTTPS.
+- **Origin Access Control (OAC):** controle de acesso seguro entre CloudFront e S3.
+- **Terraform:** provisionamento e gerenciamento da infraestrutura como código (IaC).
+- **GitHub Actions:** automação da execução do Terraform por meio de workflows.
+- **GitHub Repository:** armazenamento dos arquivos do projeto e dos workflows de automação.
+- **GitHub Secrets:** armazenamento seguro das credenciais AWS utilizadas pelo GitHub Actions.
+- **Usuário:** visitante que acessa o site por meio do navegador.
 
 ## 🛠️ Tecnologias Utilizadas
 
