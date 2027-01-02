@@ -71,10 +71,7 @@ aws-static-website-terraform/
 │   └── screenshots/
 │       ├── s3-bucket.png
 │       ├── cloudfront.png
-│       ├── terraform-apply.png
-│       ├── github-actions.png
-│       ├── website.png
-│       └── security-oac.png
+│       └── website.png
 │
 ├── terraform/
 │   ├── cloudfront.tf
@@ -177,29 +174,11 @@ Distribuição responsável pela entrega do conteúdo aos usuários.
 
 ![Amazon CloudFront](docs/screenshots/cloudfront.png)
 
-### Terraform
-
-Registro do provisionamento da infraestrutura por meio do Terraform.
-
-![Terraform Apply](docs/screenshots/terraform-apply.png)
-
-### GitHub Actions
-
-Execução do workflow de automação e publicação do site.
-
-![GitHub Actions](docs/screenshots/github-actions.png)
-
 ### Site publicado
 
 Resultado final do projeto, com o site acessível por meio do CloudFront.
 
 ![Site publicado](docs/screenshots/website.png)
-
-### Segurança e controle de acesso
-
-Configurações de segurança, incluindo o acesso do CloudFront ao bucket S3 por meio do OAC.
-
-![Segurança e OAC](docs/screenshots/security-oac.png)
 
 ## 📚 Dificuldades e Aprendizados
 

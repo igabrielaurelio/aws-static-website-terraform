@@ -28,7 +28,7 @@ jobs:
 
             - name: Sincronizar arquivos estáticos para o bucket S3
               run: |
-                aws s3 sync ./website s3://s3-static-website-cloudfront-1234567890 --delete
+                aws s3 sync ./website s3://s3-static-website-cloudfront-123456789 --delete
 
             - name: Invalidar o cache do CloudFront
               run: |
