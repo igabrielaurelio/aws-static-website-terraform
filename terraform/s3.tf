@@ -1,6 +1,6 @@
 resource "aws_s3_bucket" "s3_static_website" {
   
-  bucket = "s3-static-website-cloudfront-1234567890"
+  bucket = "s3-static-website-cloudfront-123456789"
 
     tags = local.common_tags
 
