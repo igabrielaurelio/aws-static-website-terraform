@@ -6,7 +6,7 @@ terraform{
         }
     }
     backend "s3" {
-        bucket = "terraform-state-aws-cloudfront-static-website"
+        bucket = "terraform-state-aws-cloudfront-static-website-23456789"
         key    = "terraform.tfstate"
         region = "us-east-1"
     }
